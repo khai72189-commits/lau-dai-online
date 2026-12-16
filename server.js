@@ -33,6 +33,7 @@ function makeRoom(code, chapter, practice) {
     chapter: [1, 2, 3].includes(Number(chapter)) ? Number(chapter) : 1,
     practice: !!practice,
     started: false,
+    startRequested: false,
     players: new Map(),
     history: [],
     shared: new Set(),
@@ -67,30 +68,33 @@ function broadcast(room, data, except) {
 function roster(room) {
   broadcast(room, { type: 'roster', room: room.code, players: playerList(room), count: [...room.players.values()].filter(p => p.active).length });
 }
+function startRoom(room) {
+  if (room.started) return false;
+  const players = [...room.players.values()].filter(p => p.active);
+  if (players.length < 2 || players.length > 3) return false;
+  room.started = true;
+  broadcast(room, {
+    type: 'start', room: room.code, chapter: room.chapter, practice: room.practice,
+    players: playerList(room), history: room.history, playerCount: players.length
+  });
+  return true;
+}
 function tryStart(room) {
-  const players = [...room.players.values()];
-  if (!room.started && players.length === 3 && players.every(p => p.active)) {
-    room.started = true;
-    broadcast(room, {
-      type: 'start',
-      room: room.code,
-      chapter: room.chapter,
-      practice: room.practice,
-      players: playerList(room),
-      history: room.history
-    });
-  }
+  // Đủ 3 người thì tự bắt đầu; 2 người có thể bấm nút Bắt đầu trong sảnh.
+  const active = [...room.players.values()].filter(p => p.active);
+  if (!room.started && active.length === 3) startRoom(room);
 }
 function maybeAdvanceElevator(room) {
   if (room.liftTriggered || !room.started || room.chapter !== 1) return;
-  const ps = [...room.players.values()];
-  if (ps.length !== 3 || !ps.every(p => p.active && p.chapter === 1 && p.LV === 1 && p.phase >= 3 && p.state !== 'over')) return;
+  // Chỉ tính người đang kết nối: phòng 2 người chờ 2/2, phòng 3 người chờ 3/3.
+  const ps = [...room.players.values()].filter(p => p.active);
+  if (ps.length < 2 || ps.length > 3 || !ps.every(p => p.chapter === 1 && p.LV === 1 && p.phase >= 3 && p.state !== 'over')) return;
   // Vùng bên trong cabin ở chân thang máy; không dịch chuyển người chưa bước vào.
   if (ps.every(p => Number.isFinite(p.x) && p.x < 2.6 && Math.abs((p.z || 25.5) - 25.5) < 3.2)) {
     room.liftTriggered = true;
     room.chapter = 2;
     for (const p of ps) p.chapter = 2;
-    broadcast(room, { type: 'transition', chapter: 2, reason: 'Cả 3 người đã vào thang máy.' });
+    broadcast(room, { type: 'transition', chapter: 2, count: ps.length, reason: `Cả ${ps.length} người đã vào thang máy.` });
   }
 }
 
@@ -198,6 +202,41 @@ wss.on('connection', ws => {
     const room = ws.room;
     const player = ws.player;
     if (!room || !player || !player.active) return;
+
+    if (msg.type === 'startGame') {
+      if (player.slot !== 0) {
+        send(ws, { type: 'error', message: 'Chỉ chủ phòng mới có thể bắt đầu khi phòng có 2 người.' });
+        return;
+      }
+      const active = [...room.players.values()].filter(p => p.active);
+      if (active.length < 2) {
+        send(ws, { type: 'error', message: 'Cần ít nhất 2 người trong phòng để bắt đầu.' });
+        return;
+      }
+      if (!startRoom(room)) send(ws, { type: 'error', message: 'Không thể bắt đầu phòng lúc này.' });
+      return;
+    }
+
+    if (msg.type === 'chat') {
+      const text = String(msg.text || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 240);
+      const now = Date.now();
+      if (!text || (player.lastChatAt && now - player.lastChatAt < 450)) return;
+      player.lastChatAt = now;
+      broadcast(room, { type: 'chat', id: player.id, name: player.name, text, time: now });
+      return;
+    }
+
+    if (msg.type === 'signal') {
+      const to = String(msg.to || '').slice(0, 80);
+      const target = room.players.get(to);
+      const signal = msg.signal;
+      if (!target || !target.active || !target.ws || !signal || typeof signal !== 'object') return;
+      const kind = String(signal.type || 'candidate');
+      if (!['offer', 'answer', 'candidate'].includes(kind)) return;
+      // Chỉ chuyển tiếp tín hiệu WebRTC đến người chơi trong cùng phòng; âm thanh đi ngang hàng.
+      send(target.ws, { type: 'signal', from: player.id, signal });
+      return;
+    }
 
     if (msg.type === 'state') {
       const now = Date.now();
