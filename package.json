@@ -1,0 +1,16 @@
+{
+  "name": "lau-dai-tam-bong-nguoi-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lau Dai Tam Bong Nguoi - online co-op server (3 players)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
