@@ -16,6 +16,7 @@ canvas{display:block;width:100%;height:100%}
 button{font:inherit;background:transparent;color:var(--ink);border:1px solid var(--blood);padding:9px 22px;margin-top:12px;cursor:pointer}
 button:hover,button:focus-visible{background:var(--blood);color:#fff;outline:none}
 #ob{position:absolute;top:10px;right:10px;margin:0;padding:5px 10px;font-size:13px;display:none;background:rgba(0,0,0,.55);z-index:5}
+#relockBtn{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:9;display:none;margin:0;padding:8px 15px;border:1px solid #8eb8a1;border-radius:3px;background:rgba(8,20,15,.92);color:#e0f6e7;font:600 13px Arial,sans-serif;box-shadow:0 3px 14px #0009;pointer-events:auto;white-space:nowrap}#relockBtn:hover,#relockBtn:focus-visible{background:#245b3c;color:#fff}@media(max-width:650px){#relockBtn{top:42px;padding:7px 11px;font-size:12px}}
 .hud{position:absolute;pointer-events:none;text-shadow:0 0 6px #000}
 #rm{left:14px;top:12px;font-size:16px;line-height:1.5}
 #bars{left:14px;bottom:14px;display:flex;gap:14px;font-size:12px}
@@ -127,6 +128,7 @@ body.run #opt{display:none}
 <div class="hud" id="pm">🕊️ LUYỆN TẬP · không có ma</div>
 <div class="hud" id="rvf"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><b>● REC</b><span>ZOOM x12</span><u></u></div><div class="hud" id="rh"></div>
 <button id="ob">📓 Sổ tay (N)</button>
+<button id="relockBtn" type="button" title="Khóa chuột để nhìn quanh và chơi tiếp">🔒 KHÓA CHUỘT</button>
 <div id="tc"><div id="joy"><i id="jk"></i></div><div class="tbtn" id="tp">📷</div><div class="tbtn" id="te">E</div><div class="tbtn" id="tf">🔦</div><div class="tbtn" id="tr">🏃</div></div>
 <div class="ov on" id="st"><div>
 <h1>Lâu Đài Tám Bóng Người</h1>
@@ -144,7 +146,7 @@ body.run #opt{display:none}
 </div>
 <button id="go">Bước vào lâu đài</button><button id="onlineBtn">🌐 Online · tối đa 3 người</button><button id="mm">Về menu chính</button>
 <div class="how"><p><b>WASD</b>: di chuyển · <b>Shift</b>: chạy (tốn thể lực) · <b>Chuột</b>: nhìn quanh (hoặc <b>←/→</b>) · <b>Click</b> / <b>Space</b>: chụp ảnh<br><b>F</b>: bật/tắt đèn · <b>N</b> / <b>Tab</b>: sổ tay · <b>Esc</b>: tạm dừng · <b>E</b>: mở ngăn kéo, lên/xuống cầu thang<br>Đèn chiếu và đèn flash làm bóng ma lùi lại</p>
-<p>🌐 Online: mỗi phòng tối đa 3 người, cần ít nhất 2 người. Chủ phòng có thể bắt đầu với 2; người thứ 3 có thể tham gia trước khi bắt đầu. Thang máy chờ tất cả người trong đội. Trong trận: Enter để chat, nút Bật mic để gọi thoại.</p>
+<p>🌐 Online: mỗi phòng tối đa 3 người, cần ít nhất 2 người. Chủ phòng có thể bắt đầu với 2; người thứ 3 có thể tham gia trước khi bắt đầu. Thang máy chờ tất cả người trong đội. Trong trận: Enter để mở chat (chuột tự nhả), nhấn Esc để rời ô chat, sau đó bấm nút 🔒 KHÓA CHUỘT để khóa chuột lại. Nút Bật mic để gọi thoại.</p>
 <p>🖱️ Nếu chuột không bị khóa vào game: đưa con trỏ sang trái/phải/lên/xuống để xoay camera, click để chụp ảnh.</p>
 <p>📱 Điện thoại: xoay ngang màn hình. Cần trái để đi, kéo ngón tay bên phải để nhìn, 📷 chụp ảnh, <b>E</b> tương tác, 🔦 đèn pin, 🏃 chạy.</p></div>
 </div></div>
@@ -1124,10 +1126,12 @@ function over(win){state='over';endWin=win;$('c3b').style.display='none';$('bk')
  $('et').textContent=win?'Hết Chương 1':'Lý trí tan vỡ';$('rs').textContent=win?'Chơi lại từ đầu':(phase>=2?'Thử lại đoạn này':'Chơi lại');
  $('ex').innerHTML=win?'Dây cáp đứt. Thang máy rơi tự do trong bóng tối, tiếng gầm của con ma xa dần phía trên. Trước khi mọi thứ tắt hẳn, bạn kịp lật sổ tay: ở dòng thứ chín đã có một cái tên viết sẵn bằng mực còn ướt. Là tên bạn, và nét chữ… là của chính bạn.<br><br>Rất sâu bên dưới, có tiếng nước nhỏ giọt.<br><i>— Hết Chương 1 —</i>':'Bóng ma đã chạm vào bạn quá nhiều lần. Trong sổ tay xuất hiện thêm một trang mới, mang tên bạn.';
  $('en').classList.add('on')}
-function noL(){if(noLock)return;noLock=1;say('Trình duyệt chặn khóa chuột: đưa con trỏ sang trái/phải/lên/xuống để xoay camera, click để chụp ảnh.',9)}
-function lock(){if(noLock)return;try{const p=C.requestPointerLock();if(p&&p.catch)p.catch(noL)}catch(e){noL()}setTimeout(()=>{if(!noLock&&state=='play'&&document.pointerLockElement!==C)noL()},900)}
+function noL(){if(noLock)return;noLock=1;$('relockBtn').style.display='none';say('Trình duyệt không hỗ trợ khóa chuột. Bạn vẫn có thể xoay camera bằng cách rê chuột và click để chụp ảnh.',9)}
+function refreshRelockButton(){const b=$('relockBtn');if(!b)return;const playing=state==='play'&&(!net.enabled||net.started);const locked=document.pointerLockElement===C;b.style.display=(playing&&!locked&&!noLock)?'block':'none'}
+function lock(){if(noLock||state!=='play')return;try{const p=C.requestPointerLock();if(p&&p.catch)p.catch(noL)}catch(e){noL()}}
+$('relockBtn').addEventListener('click',()=>{const input=$('teamChatInput');if(input&&document.activeElement===input)input.blur();lock()});
 document.addEventListener('pointerlockerror',noL);
-document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==C&&state=='play'&&!noLock){state='pause';$('st').classList.add('on');$('go').textContent='Tiếp tục'}});
+document.addEventListener('pointerlockchange',()=>{refreshRelockButton();});
 $('go').onclick=()=>{if(net.enabled)return;const n=playerName();if(!n)return;$('st').classList.remove('on');audio();document.body.classList.add('run');state='play';if(!started){started=1;beginRun()}lock();$('ob').style.display='block'};
 $('mm').onclick=$('mm2').onclick=()=>{if(net.ws){try{net.ws.close()}catch(e){}}location.reload()};
 {let sv={};try{sv=JSON.parse(localStorage.getItem('ldm-opt')||'{}')}catch(e){}
@@ -1729,7 +1733,8 @@ function chatAdd(name,text){
  teamChatLog.appendChild(row);while(teamChatLog.children.length>70)teamChatLog.removeChild(teamChatLog.firstChild);teamChatLog.scrollTop=teamChatLog.scrollHeight;
 }
 function sendTeamChat(){const text=(teamChatInput.value||'').trim().slice(0,240);if(!text)return;if(!net.connected){chatAdd('Hệ thống','Chưa kết nối phòng.');return}sendOnline({type:'chat',text});teamChatInput.value='';}
-teamChatInput.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();sendTeamChat()}else if(e.key==='Escape'){teamChatInput.blur()}});
+teamChatInput.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();sendTeamChat()}else if(e.key==='Escape'){e.preventDefault();teamChatInput.blur();refreshRelockButton()}});
+teamChatInput.addEventListener('focus',refreshRelockButton);teamChatInput.addEventListener('blur',refreshRelockButton);
 function voiceSetStatus(s){if(voiceStatus)voiceStatus.textContent=s}
 function voiceSend(to,signal){sendOnline({type:'signal',to,signal})}
 function audioElement(id){let a=voiceRTC.audio.get(id);if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;a.setAttribute('playsinline','');a.style.display='none';document.body.appendChild(a);voiceRTC.audio.set(id,a)}return a}
@@ -1819,7 +1824,7 @@ function connectOnline(mode='join'){
    if(!net.liftTriggered){net.liftTriggered=true;net.chapter=2;CH=2;state='cine';ct=0;cn=0;elT=0;lastRoom='';say('Cả '+(m.count||net.count)+' người đã vào thang máy. Đang chuyển chương…',5)}
   }
  });
- net.ws.addEventListener('close',()=>{net.connected=false;for(const entry of voice.peers.values()){try{entry.pc.close()}catch(e){}}voice.peers.clear();for(const a of voice.audio.values()){a.srcObject=null;a.remove()}voice.audio.clear();if(voice.stream){voice.stream.getTracks().forEach(t=>t.stop());voice.stream=null;voice.enabled=false;voiceBtn.textContent='🎙 Bật mic'}setOnlineButtonsDisabled(false);if(net.enabled&&!net.started)onlineStatus('Mất kết nối máy chủ. Kiểm tra lại địa chỉ Render rồi thử kết nối.');else if(net.enabled)activityAdd('Hệ thống','mất kết nối. Người chơi có thể tải lại và dùng lại mã phòng.');});
+ net.ws.addEventListener('close',()=>{net.connected=false;for(const entry of voiceRTC.peers.values()){try{entry.pc.close()}catch(e){}}voiceRTC.peers.clear();for(const a of voiceRTC.audio.values()){a.srcObject=null;a.remove()}voiceRTC.audio.clear();if(voiceRTC.stream){voiceRTC.stream.getTracks().forEach(t=>t.stop());voiceRTC.stream=null;voiceRTC.enabled=false;voiceBtn.textContent='🎙 Bật mic'}setOnlineButtonsDisabled(false);if(net.enabled&&!net.started)onlineStatus('Mất kết nối máy chủ. Kiểm tra lại địa chỉ Render rồi thử kết nối.');else if(net.enabled)activityAdd('Hệ thống','mất kết nối. Người chơi có thể tải lại và dùng lại mã phòng.');});
  net.ws.addEventListener('error',()=>{onlineStatus('Không kết nối được. Hãy kiểm tra server Render đã chạy và game được mở từ Render.');setOnlineButtonsDisabled(false);net.enabled=false;net.connected=false});
 }
 function cleanRoomCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
@@ -1839,6 +1844,7 @@ let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(state=='play')update(dt);else if(state=='cine')cine(dt);else if(state=='train')trainC(dt);else if(state=='stairs')stairsC(dt);else if(state=='st2')st2C(dt);else if(state=='choke')chokeC(dt);else if(state=='dev')devC(dt);pracFix();anim(dt);if(state!='play')fearOff();if(net.enabled)updateRemoteAvatarMotion(dt);R.render(sc,cam);requestAnimationFrame(loop)}
 addEventListener('keydown',e=>{if(e.target&&(/INPUT|TEXTAREA/.test(e.target.tagName))){return}const k=e.key.toLowerCase();keys[k]=true;
  if($('lb').classList.contains('on')&&(k==' '||k=='enter'||k=='escape')){e.preventDefault();$('lb').onclick();return}
+ if(k==='enter'&&state==='play'&&net.enabled&&net.started){e.preventDefault();if(document.pointerLockElement===C&&document.exitPointerLock)document.exitPointerLock();const input=$('teamChatInput');if(input){input.focus();input.scrollIntoView({block:'nearest'})}return}
  if(k=='f'&&state=='play'&&bat>0)lightOn=!lightOn;
  if(k=='tab'||k=='n'){e.preventDefault();toggleBook()}
  if(k==' '){e.preventDefault();photo()}
