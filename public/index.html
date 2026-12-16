@@ -101,6 +101,17 @@ body.run #opt{display:none}
 #activityLog{padding:5px 8px;max-height:calc(34vh - 27px);overflow:auto;font:11px/1.45 Arial,sans-serif;color:#e2d9ca;overflow-wrap:anywhere}
 .activityLine{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.07)}
 .activityLine b{color:#d9ae83;font-weight:600}
+#teamChat{position:absolute;right:10px;bottom:12px;z-index:8;width:min(350px,42vw);max-height:28vh;display:none;overflow:hidden;background:rgba(8,7,9,.88);border:1px solid rgba(167,117,94,.7);box-shadow:0 4px 18px #0009;pointer-events:auto;color:#eee2d1}
+#teamChatHead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:5px 7px;border-bottom:1px solid #4a3630;font:11px Arial,sans-serif}
+#teamChatHead b{color:#e7cba9;letter-spacing:.06em}
+#voiceStatus{opacity:.72;flex:1;min-width:70px}
+#voiceBtn{margin:0;padding:4px 7px;font:11px Arial,sans-serif;border-color:#638e82}
+#teamChatLog{padding:5px 8px;max-height:calc(28vh - 68px);min-height:32px;overflow:auto;font:12px/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+.chatLine{padding:2px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.chatLine b{color:#e2b88d;margin-right:5px}
+#teamChatInput{display:block;box-sizing:border-box;width:100%;padding:8px 9px;border:0;border-top:1px solid #5a453b;outline:none;background:#100c0c;color:#f4eadb;font:12px Arial,sans-serif}
+#teamChatInput:focus{box-shadow:inset 0 0 0 1px #c77a67}
+@media(max-width:650px){#teamChat{width:min(280px,62vw);right:8px;bottom:154px;max-height:23vh}#teamChatLog{max-height:calc(23vh - 68px)}#teamChatInput{padding:7px;font-size:11px}#teamChatHead{gap:4px}#voiceBtn{padding:4px 5px}}
 @media(max-width:650px){#activityPanel{width:min(230px,58vw);max-height:26vh;top:38px}#activityLog{max-height:calc(26vh - 27px)}#netHud{top:6px;font-size:10px}.nameBox{gap:5px}}
 </style></head><body>
 <div id="w">
@@ -133,7 +144,7 @@ body.run #opt{display:none}
 </div>
 <button id="go">Bước vào lâu đài</button><button id="onlineBtn">🌐 Online · tối đa 3 người</button><button id="mm">Về menu chính</button>
 <div class="how"><p><b>WASD</b>: di chuyển · <b>Shift</b>: chạy (tốn thể lực) · <b>Chuột</b>: nhìn quanh (hoặc <b>←/→</b>) · <b>Click</b> / <b>Space</b>: chụp ảnh<br><b>F</b>: bật/tắt đèn · <b>N</b> / <b>Tab</b>: sổ tay · <b>Esc</b>: tạm dừng · <b>E</b>: mở ngăn kéo, lên/xuống cầu thang<br>Đèn chiếu và đèn flash làm bóng ma lùi lại</p>
-<p>🌐 Online: mỗi phòng tối đa 3 người; cần đủ 3 người để bắt đầu và cùng vào thang máy để sang Chương 2.</p>
+<p>🌐 Online: mỗi phòng tối đa 3 người, cần ít nhất 2 người. Chủ phòng có thể bắt đầu với 2; người thứ 3 có thể tham gia trước khi bắt đầu. Thang máy chờ tất cả người trong đội. Trong trận: Enter để chat, nút Bật mic để gọi thoại.</p>
 <p>🖱️ Nếu chuột không bị khóa vào game: đưa con trỏ sang trái/phải/lên/xuống để xoay camera, click để chụp ảnh.</p>
 <p>📱 Điện thoại: xoay ngang màn hình. Cần trái để đi, kéo ngón tay bên phải để nhìn, 📷 chụp ảnh, <b>E</b> tương tác, 🔦 đèn pin, 🏃 chạy.</p></div>
 </div></div>
@@ -141,8 +152,8 @@ body.run #opt{display:none}
 <div class="ov" id="bk"></div>
 <div class="ov" id="lb"><div class="pf"><img id="lbi" alt=""><div class="cp" id="lbc"></div></div><div class="hn" id="lbh">Nhấn để đóng</div></div>
 <div class="ov" id="en"><div><h1 id="et"></h1><p id="ex"></p><button id="rs">Chơi lại</button><button id="c3b" style="display:none">Tiếp tục: Chương 3 ▸</button><button id="mm2">Về menu chính</button></div></div>
-<div class="ov" id="onlineLobby"><div class="onlinePanel"><h2>🌐 Phòng Online · 3 người</h2><p>Chọn <b>Tạo phòng</b> nếu bạn là người mở phòng. Hai người còn lại nhập mã bạn gửi rồi chọn <b>Tham gia phòng</b>.</p><div class="roomLine"><label for="roomCodeInput">Mã phòng</label><input id="roomCodeInput" maxlength="8" placeholder="Nhập mã khi tham gia"></div><div id="onlineStatus">Mỗi phòng tối đa 3 người chơi.</div><div class="roomLine"><button id="createOnlineBtn">＋ Tạo phòng mới</button><button id="connectOnlineBtn">↪ Tham gia phòng</button></div><button id="cancelOnlineBtn">Quay lại menu</button><p style="font-size:12px;opacity:.7">Người tạo phòng chia sẻ mã phòng hiện trong ô phía trên cho 2 người còn lại.</p></div></div>
-<div id="netHud"></div><div id="activityPanel"><div id="activityHead">NHẬT KÝ TỔ ĐỘI</div><div id="activityLog"></div></div>
+<div class="ov" id="onlineLobby"><div class="onlinePanel"><h2>🌐 Phòng Online · 3 người</h2><p>Chọn <b>Tạo phòng</b> nếu bạn là người mở phòng. Hai người còn lại nhập mã bạn gửi rồi chọn <b>Tham gia phòng</b>.</p><div class="roomLine"><label for="roomCodeInput">Mã phòng</label><input id="roomCodeInput" maxlength="8" placeholder="Nhập mã khi tham gia"></div><div id="onlineStatus">Mỗi phòng tối đa 3 người chơi.</div><div class="roomLine"><button id="createOnlineBtn">＋ Tạo phòng mới</button><button id="connectOnlineBtn">↪ Tham gia phòng</button></div><div class="roomLine"><button id="startOnlineBtn" style="display:none" disabled>▶ Bắt đầu với 2 người</button></div><button id="cancelOnlineBtn">Quay lại menu</button><p style="font-size:12px;opacity:.7">Người tạo phòng chia sẻ mã phòng hiện trong ô phía trên cho 2 người còn lại.</p></div></div>
+<div id="netHud"></div><div id="activityPanel"><div id="activityHead">NHẬT KÝ TỔ ĐỘI</div><div id="activityLog"></div></div><div id="teamChat"><div id="teamChatHead"><b>💬 CHAT ĐỘI</b><span id="voiceStatus">Thoại chưa bật</span><button id="voiceBtn" type="button">🎙 Bật mic</button></div><div id="teamChatLog" aria-live="polite"></div><input id="teamChatInput" maxlength="240" autocomplete="off" placeholder="Nhấn Enter để gửi tin nhắn…"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1269,7 +1280,7 @@ function update(dt){
  $('bl').style.opacity=Math.max(san<50?(50-san)/50:0,scareT>0?.9:0,gd<10&&gh.visible?(10-gd)/20:0);if(scareT>0)scareT-=dt;const nc=nearCab(),ne=LV==1&&phase==2&&P.x<9&&Math.abs(P.z-25.5)<3.5,nu=nearUp()&&phase<3,nd=nearDown(),ng=nearGramo();setHint(nu?'Nhấn E để lên tầng 2':nd?'Nhấn E để xuống tầng 1':ng?'Nhấn E để nghe máy hát':ne?(comps.every(c=>c.got)?'Nhấn E để lắp linh kiện và kích hoạt thang máy':'Bảng điều khiển còn thiếu linh kiện'):'Nhấn E để mở ngăn kéo');$('hint').style.opacity=(ne||nc||nu||nd||ng)?1:0;if(LV==5){const h=hint5();setHint(h);$('hint').style.opacity=h?1:0}if(LV==2){const h=hint2();setHint(h);$('hint').style.opacity=h?1:0;if(freed){const l=trail[trail.length-1];if(!l||Math.hypot(l[0]-P.x,l[1]-P.z)>.5)trail.push([P.x,P.z])}}
  if(phase>=2&&LV!=5){gt-=dt;if(gt<=0){gt=.15;guide2()}
   comps.forEach(c=>{if(!c.got&&cLv(c)==LV&&Math.hypot(c.x-P.x,c.z-P.z)<1.3){c.got=1;c.m.visible=false;tone(700,.3,.15);if(net.enabled){if(LV==2)sendOnlineAction('c2item',{name:c.n,key:'c2-'+c.n});else sendOnlineAction('c1comp',{name:c.n,key:'c1-'+c.n})}if(c.fn){c.fn(c);lastRoom='';gt=0;return}const n=comps.filter(q=>q.got).length;say(n<3?'Nhặt được '+c.e+' '+c.n+' ('+n+'/3).':'Đủ 3 linh kiện! Theo ánh sáng xanh tới thang máy ở đầu hành lang.',5);lastRoom='';gt=0}});
-  if(phase==3&&P.x<2.4){if(!net.enabled){phase=4;state='cine';ct=0;cn=0;elT=0;lastRoom='';say('Cửa thang máy sập lại!',3)}else{say('Đang chờ cả 3 người cùng vào thang máy…',2.5)}}}}
+  if(phase==3&&P.x<2.4){if(!net.enabled){phase=4;state='cine';ct=0;cn=0;elT=0;lastRoom='';say('Cửa thang máy sập lại!',3)}else{say('Đang chờ tất cả '+(net.count||2)+' người cùng vào thang máy…',2.5)}}}}
 
 function anim(dt){c3Anim(dt);
  flashV=Math.max(0,flashV-dt*2.2);fl.intensity=flashV*8;
@@ -1615,7 +1626,22 @@ function onlineStatus(s){$net('onlineStatus').textContent=s}
 function activityAdd(name,msg){if(!onlineChat)return;const d=document.createElement('div');d.className='activityLine';const b=document.createElement('b');b.textContent=(name||'Người chơi')+' ';d.appendChild(b);d.appendChild(document.createTextNode(msg));onlineChat.appendChild(d);while(onlineChat.children.length>28)onlineChat.removeChild(onlineChat.firstChild);onlineChat.scrollTop=onlineChat.scrollHeight}
 function sendOnline(data){if(net.ws&&net.ws.readyState===1){try{net.ws.send(JSON.stringify(data));return true}catch(e){}}return false}
 function sendOnlineAction(action,data){if(net.enabled)sendOnline({type:'action',action,data})}
-function onlineRoster(list){net.count=(list||[]).filter(p=>p.active).length;const me=(list||[]).find(p=>p.id===net.id);if(me&&Number.isFinite(me.slot))net.slot=me.slot;net.players.clear();(list||[]).forEach(p=>{if(p.id!==net.id&&p.active)net.players.set(p.id,p)});$net('netHud').textContent='ONLINE '+net.count+'/3  ·  PHÒNG '+net.room+'  ·  '+(list||[]).filter(p=>p.active).map(p=>p.name).join(' / ');$net('netHud').style.display=net.started?'block':'none';$net('activityPanel').style.display=net.started?'block':'none';if($net('onlineLobby').classList.contains('on'))onlineStatus('Phòng '+net.room+' · '+net.count+'/3 người đã vào. '+(net.count===3?'Đang bắt đầu…':'Đang chờ đủ 3 người…'));syncRemoteAvatars()}
+function onlineRoster(list){
+ net.count=(list||[]).filter(p=>p.active).length;
+ const me=(list||[]).find(p=>p.id===net.id);if(me&&Number.isFinite(me.slot))net.slot=me.slot;
+ net.players.clear();(list||[]).forEach(p=>{if(p.id!==net.id&&p.active)net.players.set(p.id,p)});
+ $net('netHud').textContent='ONLINE '+net.count+'/3  ·  PHÒNG '+net.room+'  ·  '+(list||[]).filter(p=>p.active).map(p=>p.name).join(' / ');
+ $net('netHud').style.display=net.started?'block':'none';$net('activityPanel').style.display=net.started?'block':'none';$net('teamChat').style.display=net.started?'block':'none';
+ const startBtn=$net('startOnlineBtn');if(startBtn){const host=net.slot===0&&!net.started;startBtn.style.display=host?'inline-block':'none';startBtn.disabled=net.count<2;startBtn.textContent=net.count>=2?'▶ Bắt đầu với '+net.count+' người':'Cần thêm người (ít nhất 2)'}
+ if($net('onlineLobby').classList.contains('on')){
+  let status='Đang chờ người chơi…';
+  if(net.count===1)status='Phòng '+net.room+' · 1/3 người. Cần thêm ít nhất 1 người.';
+  else if(net.count===2)status=net.slot===0?'Đã có 2/3 người. Bạn có thể bắt đầu ngay hoặc đợi người thứ 3.':'Đã có 2/3 người. Chờ chủ phòng bắt đầu hoặc người thứ 3 vào.';
+  else if(net.count===3)status='Đủ 3/3 người. Đang bắt đầu…';
+  onlineStatus('Phòng '+net.room+' · '+status);
+ }
+ syncRemoteAvatars();if(net.started)syncVoicePeers();
+}
 function createRemoteAvatar(name){
  const group=new THREE.Group();
  const coat=new THREE.MeshStandardMaterial({color:0x38566a,roughness:.86}),skin=new THREE.MeshStandardMaterial({color:0xbda18c,roughness:.9}),pants=new THREE.MeshStandardMaterial({color:0x24232b,roughness:.95}),shoes=new THREE.MeshStandardMaterial({color:0x16151a,roughness:.9});
@@ -1696,7 +1722,68 @@ function applySharedOnlineEvent(evt,replay=false){
  }catch(e){console.warn('Online event apply failed:',type,e)}
 }
 function applyOnlineHistory(history){if(net.historyApplied)return;net.historyApplied=true;(history||[]).forEach(e=>applySharedOnlineEvent(e,true))}
-function startOnlineGame(history){if(net.startGuard)return;net.startGuard=true;net.started=true;CH=net.chapter;PRAC=net.practice?1:0;started=1;document.body.classList.add('run');$net('onlineLobby').classList.remove('on');$net('st').classList.remove('on');$net('ob').style.display='block';$net('pm').style.display=PRAC?'block':'none';audio();state='play';beginRun();if(CH===1){P.x=43.5;P.z=25.5+(net.slot-1)*1.45;P.yaw=0}R.setPixelRatio(Math.min(devicePixelRatio||1,1.3));R.setSize(innerWidth,innerHeight);$net('netHud').style.display='block';$net('activityPanel').style.display='block';lock();setTimeout(()=>{applyOnlineHistory(history||[]);onlineRoster([...net.players.values(),{id:net.id,name:playerName(),active:true}])},550);}
+const teamChatLog=$net('teamChatLog'),teamChatInput=$net('teamChatInput'),voiceBtn=$net('voiceBtn'),voiceStatus=$net('voiceStatus');
+const voiceRTC={stream:null,peers:new Map(),audio:new Map(),enabled:false};
+function chatAdd(name,text){
+ const row=document.createElement('div');row.className='chatLine';const b=document.createElement('b');b.textContent=(name||'Người chơi')+':';row.appendChild(b);row.appendChild(document.createTextNode(String(text||'')));
+ teamChatLog.appendChild(row);while(teamChatLog.children.length>70)teamChatLog.removeChild(teamChatLog.firstChild);teamChatLog.scrollTop=teamChatLog.scrollHeight;
+}
+function sendTeamChat(){const text=(teamChatInput.value||'').trim().slice(0,240);if(!text)return;if(!net.connected){chatAdd('Hệ thống','Chưa kết nối phòng.');return}sendOnline({type:'chat',text});teamChatInput.value='';}
+teamChatInput.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();sendTeamChat()}else if(e.key==='Escape'){teamChatInput.blur()}});
+function voiceSetStatus(s){if(voiceStatus)voiceStatus.textContent=s}
+function voiceSend(to,signal){sendOnline({type:'signal',to,signal})}
+function audioElement(id){let a=voiceRTC.audio.get(id);if(!a){a=document.createElement('audio');a.autoplay=true;a.playsInline=true;a.setAttribute('playsinline','');a.style.display='none';document.body.appendChild(a);voiceRTC.audio.set(id,a)}return a}
+function flushIce(entry){if(!entry.pc.remoteDescription||!entry.pending.length)return;const q=entry.pending.splice(0);q.forEach(c=>entry.pc.addIceCandidate(c).catch(()=>{}))}
+function ensureVoicePeer(remoteId,initiate){
+ let entry=voiceRTC.peers.get(remoteId);if(entry)return entry;
+ if(!window.RTCPeerConnection)return null;
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+ entry={pc,pending:[]};voiceRTC.peers.set(remoteId,entry);
+ try{pc.addTransceiver('audio',{direction:'sendrecv'})}catch(e){}
+ pc.onicecandidate=e=>{if(e.candidate)voiceSend(remoteId,{type:'candidate',candidate:e.candidate})};
+ pc.ontrack=e=>{const a=audioElement(remoteId);if(e.streams&&e.streams[0])a.srcObject=e.streams[0];else{let stream=a.srcObject;if(!stream){stream=new MediaStream();a.srcObject=stream}stream.addTrack(e.track)}a.play().catch(()=>voiceSetStatus('Nhấn Bật mic/âm thanh để nghe đồng đội.'))};
+ pc.onconnectionstatechange=()=>{const states=[...voiceRTC.peers.values()].map(x=>x.pc.connectionState);const connected=states.filter(x=>x==='connected').length;voiceSetStatus(connected?'Thoại đã kết nối '+connected+'/'+net.players.size:'Đang kết nối thoại…')};
+ if(voiceRTC.stream)voiceRTC.stream.getAudioTracks().forEach(track=>{const sender=pc.getSenders().find(x=>x.track&&x.track.kind==='audio')||pc.getSenders().find(x=>!x.track);if(sender)sender.replaceTrack(track).catch(()=>{})});
+ if(initiate){pc.createOffer().then(o=>pc.setLocalDescription(o)).then(()=>voiceSend(remoteId,{type:'offer',sdp:pc.localDescription})).catch(err=>console.warn('Voice offer failed',err))}
+ return entry;
+}
+function syncVoicePeers(){
+ if(!net.started||!net.enabled)return;
+ for(const [id,p] of net.players){if(!voiceRTC.peers.has(id))ensureVoicePeer(id,net.slot<p.slot)}
+ for(const [id,entry] of voiceRTC.peers){if(!net.players.has(id)){try{entry.pc.close()}catch(e){}voiceRTC.peers.delete(id);const a=voiceRTC.audio.get(id);if(a){a.srcObject=null;a.remove();voiceRTC.audio.delete(id)}}}
+ if(!net.players.size)voiceSetStatus('Chờ đồng đội vào thoại');
+}
+async function handleVoiceSignal(from,signal){
+ if(!from||!signal)return;const peer=net.players.get(from);const entry=ensureVoicePeer(from,peer?net.slot<peer.slot:false);if(!entry)return;const pc=entry.pc;
+ try{
+  if(signal.type==='offer'){
+   await pc.setRemoteDescription(new RTCSessionDescription(signal.sdp));flushIce(entry);
+   const answer=await pc.createAnswer();await pc.setLocalDescription(answer);voiceSend(from,{type:'answer',sdp:pc.localDescription});
+  }else if(signal.type==='answer'){
+   await pc.setRemoteDescription(new RTCSessionDescription(signal.sdp));flushIce(entry);
+  }else if(signal.type==='candidate'){
+   const candidate=new RTCIceCandidate(signal.candidate);if(pc.remoteDescription)await pc.addIceCandidate(candidate);else entry.pending.push(candidate);
+  }
+ }catch(err){console.warn('Voice signal failed',err)}
+}
+async function toggleVoice(){
+ if(!net.connected||!net.started){voiceSetStatus('Hãy vào game Online trước');return}
+ if(voiceRTC.stream){voiceRTC.stream.getTracks().forEach(t=>t.stop());voiceRTC.stream=null;voiceRTC.enabled=false;for(const entry of voiceRTC.peers.values()){const sender=entry.pc.getSenders().find(x=>x.track&&x.track.kind==='audio');if(sender)sender.replaceTrack(null).catch(()=>{})}voiceBtn.textContent='🎙 Bật mic';voiceSetStatus('Mic đã tắt · vẫn có thể nghe');return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){voiceSetStatus('Trình duyệt không hỗ trợ micro');return}
+ voiceBtn.disabled=true;voiceSetStatus('Đang xin quyền micro…');
+ try{
+  voiceRTC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});voiceRTC.enabled=true;
+  syncVoicePeers();
+  for(const entry of voiceRTC.peers.values()){const track=voiceRTC.stream.getAudioTracks()[0];const sender=entry.pc.getSenders().find(x=>x.track&&x.track.kind==='audio')||entry.pc.getSenders().find(x=>!x.track);if(sender)await sender.replaceTrack(track)}
+  voiceBtn.textContent='🔇 Tắt mic';voiceSetStatus('Mic đang bật · kết nối đồng đội…');
+  for(const a of voiceRTC.audio.values())a.play().catch(()=>{});
+ }catch(err){voiceRTC.enabled=false;voiceRTC.stream=null;voiceSetStatus(err&&err.name==='NotAllowedError'?'Bạn chưa cấp quyền micro. Hãy cho phép micro trên trình duyệt.':'Không mở được micro: '+(err.message||err));}
+ finally{voiceBtn.disabled=false}
+}
+voiceBtn.addEventListener('click',toggleVoice);
+$net('startOnlineBtn').addEventListener('click',()=>{if(net.slot!==0||net.count<2)return;onlineStatus('Đang bắt đầu với '+net.count+' người…');sendOnline({type:'startGame'})});
+
+function startOnlineGame(history){if(net.startGuard)return;net.startGuard=true;net.started=true;CH=net.chapter;PRAC=net.practice?1:0;started=1;document.body.classList.add('run');$net('onlineLobby').classList.remove('on');$net('st').classList.remove('on');$net('ob').style.display='block';$net('pm').style.display=PRAC?'block':'none';audio();state='play';beginRun();if(CH===1){P.x=43.5;P.z=25.5+(net.slot-1)*1.45;P.yaw=0}R.setPixelRatio(Math.min(devicePixelRatio||1,1.3));R.setSize(innerWidth,innerHeight);$net('netHud').style.display='block';$net('activityPanel').style.display='block';$net('teamChat').style.display='block';lock();setTimeout(()=>{applyOnlineHistory(history||[]);onlineRoster([...net.players.values(),{id:net.id,name:playerName(),active:true}]);syncVoicePeers();chatAdd('Hệ thống','Đã vào phòng '+net.room+'. Nhấn Enter để chat, bật mic để nói chuyện.')},550);}
 function setOnlineButtonsDisabled(disabled){$net('createOnlineBtn').disabled=disabled;$net('connectOnlineBtn').disabled=disabled}
 function connectOnline(mode='join'){
  const name=playerName();if(!name)return;
@@ -1717,22 +1804,26 @@ function connectOnline(mode='join'){
    net.connected=true;net.id=m.id;net.token=m.token;net.slot=Number.isFinite(m.slot)?m.slot:0;net.room=m.room;net.chapter=m.chapter||CH;net.practice=m.practice?1:0;net.players.clear();(m.players||[]).forEach(p=>{if(p.id!==net.id&&p.active)net.players.set(p.id,p)});
    try{sessionStorage.setItem('ldm-online-room',net.room);sessionStorage.setItem('ldm-online-token',net.token)}catch(e){}
    roomCodeInput.value=net.room;setOnlineButtonsDisabled(false);onlineRoster(m.players||[]);
-   if(m.started)startOnlineGame(m.history||[]);else onlineStatus((mode==='create'?'Đã tạo phòng ':'Đã tham gia phòng ')+net.room+' · '+net.count+'/3 người. Hãy chia sẻ mã phòng này cho bạn bè.');
+   if(m.started)startOnlineGame(m.history||[]);else onlineStatus((mode==='create'?'Đã tạo phòng ':'Đã tham gia phòng ')+net.room+' · '+net.count+'/3 người. Chia sẻ mã phòng cho bạn bè; cần ít nhất 2 người để bắt đầu.');
   }else if(m.type==='roster'||m.type==='positions'){
    onlineRoster(m.players||[]);
   }else if(m.type==='start'){
-   net.chapter=m.chapter||net.chapter;net.practice=m.practice?1:0;net.players.clear();(m.players||[]).forEach(p=>{if(p.id!==net.id&&p.active)net.players.set(p.id,p)});startOnlineGame(m.history||[]);activityAdd('Hệ thống','đã đủ 3 người. Bắt đầu điều tra!');
+   net.chapter=m.chapter||net.chapter;net.practice=m.practice?1:0;net.players.clear();(m.players||[]).forEach(p=>{if(p.id!==net.id&&p.active)net.players.set(p.id,p)});startOnlineGame(m.history||[]);activityAdd('Hệ thống','bắt đầu điều tra với '+(m.playerCount||net.count)+' người.');
   }else if(m.type==='action'){
    applySharedOnlineEvent(m.event,false);
+  }else if(m.type==='chat'){
+   chatAdd(m.name,m.text);
+  }else if(m.type==='signal'){
+   handleVoiceSignal(m.from,m.signal);
   }else if(m.type==='transition'){
-   if(!net.liftTriggered){net.liftTriggered=true;net.chapter=2;CH=2;state='cine';ct=0;cn=0;elT=0;lastRoom='';say('Cả 3 người đã vào thang máy. Đang chuyển chương…',5)}
+   if(!net.liftTriggered){net.liftTriggered=true;net.chapter=2;CH=2;state='cine';ct=0;cn=0;elT=0;lastRoom='';say('Cả '+(m.count||net.count)+' người đã vào thang máy. Đang chuyển chương…',5)}
   }
  });
- net.ws.addEventListener('close',()=>{net.connected=false;setOnlineButtonsDisabled(false);if(net.enabled&&!net.started)onlineStatus('Mất kết nối máy chủ. Kiểm tra lại địa chỉ Render rồi thử kết nối.');else if(net.enabled)activityAdd('Hệ thống','mất kết nối. Người chơi có thể tải lại và dùng lại mã phòng.');});
+ net.ws.addEventListener('close',()=>{net.connected=false;for(const entry of voice.peers.values()){try{entry.pc.close()}catch(e){}}voice.peers.clear();for(const a of voice.audio.values()){a.srcObject=null;a.remove()}voice.audio.clear();if(voice.stream){voice.stream.getTracks().forEach(t=>t.stop());voice.stream=null;voice.enabled=false;voiceBtn.textContent='🎙 Bật mic'}setOnlineButtonsDisabled(false);if(net.enabled&&!net.started)onlineStatus('Mất kết nối máy chủ. Kiểm tra lại địa chỉ Render rồi thử kết nối.');else if(net.enabled)activityAdd('Hệ thống','mất kết nối. Người chơi có thể tải lại và dùng lại mã phòng.');});
  net.ws.addEventListener('error',()=>{onlineStatus('Không kết nối được. Hãy kiểm tra server Render đã chạy và game được mở từ Render.');setOnlineButtonsDisabled(false);net.enabled=false;net.connected=false});
 }
 function cleanRoomCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8)}
-$net('onlineBtn').onclick=()=>{$net('onlineLobby').classList.add('on');playerNameInput.focus();onlineStatus('Nhấn “Tạo phòng mới” để lấy mã, hoặc nhập mã bạn bè rồi nhấn “Tham gia phòng”.')};
+$net('onlineBtn').onclick=()=>{$net('onlineLobby').classList.add('on');playerNameInput.focus();onlineStatus('Tạo phòng rồi mời ít nhất 1 người. Đủ 2 người, chủ phòng có thể bắt đầu; tối đa 3 người.')};
 $net('cancelOnlineBtn').onclick=()=>{if(net.ws){try{net.ws.close()}catch(e){}}net.ws=null;net.enabled=false;net.connected=false;net.started=false;setOnlineButtonsDisabled(false);$net('onlineLobby').classList.remove('on')};
 $net('createOnlineBtn').onclick=()=>connectOnline('create');
 $net('connectOnlineBtn').onclick=()=>connectOnline('join');
@@ -1746,7 +1837,7 @@ setInterval(()=>{
 
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(state=='play')update(dt);else if(state=='cine')cine(dt);else if(state=='train')trainC(dt);else if(state=='stairs')stairsC(dt);else if(state=='st2')st2C(dt);else if(state=='choke')chokeC(dt);else if(state=='dev')devC(dt);pracFix();anim(dt);if(state!='play')fearOff();if(net.enabled)updateRemoteAvatarMotion(dt);R.render(sc,cam);requestAnimationFrame(loop)}
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;
+addEventListener('keydown',e=>{if(e.target&&(/INPUT|TEXTAREA/.test(e.target.tagName))){return}const k=e.key.toLowerCase();keys[k]=true;
  if($('lb').classList.contains('on')&&(k==' '||k=='enter'||k=='escape')){e.preventDefault();$('lb').onclick();return}
  if(k=='f'&&state=='play'&&bat>0)lightOn=!lightOn;
  if(k=='tab'||k=='n'){e.preventDefault();toggleBook()}
