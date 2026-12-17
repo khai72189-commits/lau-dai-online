@@ -114,6 +114,99 @@ body.run #opt{display:none}
 #teamChatInput:focus{box-shadow:inset 0 0 0 1px #c77a67}
 @media(max-width:650px){#teamChat{width:min(280px,62vw);right:8px;bottom:154px;max-height:23vh}#teamChatLog{max-height:calc(23vh - 68px)}#teamChatInput{padding:7px;font-size:11px}#teamChatHead{gap:4px}#voiceBtn{padding:4px 5px}}
 @media(max-width:650px){#activityPanel{width:min(230px,58vw);max-height:26vh;top:38px}#activityLog{max-height:calc(26vh - 27px)}#netHud{top:6px;font-size:10px}.nameBox{gap:5px}}
+
+/* ---- Cài đặt đồ họa: giảm tải GPU trên từng thiết bị ---- */
+.graphicsBox{max-width:560px;margin:12px auto 8px;padding:10px 12px;background:rgba(12,10,12,.78);border:1px solid #63504a;border-radius:4px;text-align:left}
+.graphicsHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.graphicsHead b{font-size:14px;color:#e5cfb5;letter-spacing:.04em}
+.graphicsHead small{font-size:11px;color:#c7b9a6;text-align:right}
+.graphicsChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.graphicsChoices button{margin:0;min-width:0;padding:8px 5px;border-color:#64514b;font:600 12px Arial,sans-serif;line-height:1.3}
+.graphicsChoices button small{display:block;margin-top:3px;font:10px/1.3 Arial,sans-serif;opacity:.72}
+.graphicsChoices button.on{background:#245b3c;border-color:#9bc8a9;color:#fff;box-shadow:0 0 0 1px #9bc8a9}
+#graphicsGameBtn{position:absolute;left:12px;top:58px;z-index:8;display:none;margin:0;padding:6px 10px;border:1px solid #82705b;background:rgba(8,7,9,.82);color:#eadbc5;font:12px Arial,sans-serif;pointer-events:auto}
+body.run #graphicsGameBtn{display:block}
+#graphicsQuickPanel{position:absolute;left:12px;top:96px;z-index:11;display:none;width:min(250px,82vw);padding:10px;background:rgba(8,7,9,.96);border:1px solid #8d725d;box-shadow:0 5px 20px #000b;pointer-events:auto}
+#graphicsQuickPanel.on{display:block}
+#graphicsQuickPanel .graphicsChoices{grid-template-columns:1fr}
+#graphicsQuickPanel .graphicsChoices button{text-align:left;padding:8px 10px}
+@media(max-width:650px){.graphicsBox{margin:8px auto;padding:8px}.graphicsChoices{gap:4px}.graphicsChoices button{font-size:11px;padding:7px 3px}#graphicsGameBtn{top:48px;left:8px;padding:6px 8px}#graphicsQuickPanel{top:84px;left:8px}}
+
+
+/* ---- Android + iPhone touch layout ---- */
+html,body{height:100%;height:-webkit-fill-available;overscroll-behavior:none;-webkit-text-size-adjust:100%;}
+#w{height:var(--app-height,100dvh);min-height:100%;width:100%;overflow:hidden;touch-action:none;}
+canvas{touch-action:none;-webkit-tap-highlight-color:transparent;}
+button,.tbtn,#joy{ -webkit-tap-highlight-color:transparent; }
+#joy,.tbtn{touch-action:none;user-select:none;-webkit-user-select:none;}
+#mobileChatBtn{display:none;margin:0;}
+@media(pointer:coarse){
+  #ob{top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));padding:7px 9px;font-size:12px;}
+  #rm{left:calc(9px + env(safe-area-inset-left));top:calc(7px + env(safe-area-inset-top));font-size:13px;max-width:55vw;}
+  #bars{left:calc(9px + env(safe-area-inset-left));bottom:calc(143px + env(safe-area-inset-bottom));gap:7px;font-size:10px;}
+  .bar b{width:clamp(66px,18vw,112px);height:7px;}
+  #hint,#rh{bottom:calc(140px + env(safe-area-inset-bottom));font-size:14px;}
+  #joy{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:116px;height:116px;}
+  #jk{left:37px;top:37px;width:42px;height:42px;}
+  .tbtn{width:54px;height:54px;font-size:21px;margin:0;}
+  #tp{right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:68px;height:68px;font-size:25px;}
+  #te{right:calc(88px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));}
+  #tf{right:calc(16px + env(safe-area-inset-right));bottom:calc(91px + env(safe-area-inset-bottom));}
+  #tr{right:calc(88px + env(safe-area-inset-right));bottom:calc(91px + env(safe-area-inset-bottom));}
+  #mobileChatBtn{display:flex;position:absolute;right:calc(154px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:48px;height:48px;font-size:20px;align-items:center;justify-content:center;}
+  body.tch #teamChat{display:none!important;top:calc(42px + env(safe-area-inset-top));left:auto;right:calc(8px + env(safe-area-inset-right));bottom:auto;width:min(340px,56vw);max-height:34vh;}
+  body.tch #teamChat.mobile-open{display:block!important;}
+  body.tch #teamChatLog{max-height:calc(34vh - 72px);min-height:35px;}
+  body.tch #teamChatInput{font-size:16px;min-height:40px;padding:9px 10px;}
+  body.tch #teamChatHead{font-size:12px;}
+  body.tch #voiceBtn{font-size:12px;padding:6px 8px;min-height:34px;}
+  body.tch #activityPanel{left:calc(8px + env(safe-area-inset-left));right:auto;top:calc(40px + env(safe-area-inset-top));width:min(240px,34vw);max-height:30vh;}
+  body.tch #activityLog{max-height:calc(30vh - 27px);}
+  #netHud{top:calc(5px + env(safe-area-inset-top));font-size:10px;padding:4px 7px;max-width:42vw;}
+  #graphicsGameBtn{top:calc(43px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));font-size:11px;padding:6px 8px;}
+  #graphicsQuickPanel{top:calc(78px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));width:min(220px,62vw);}
+  #graphicsQuickPanel .graphicsChoices button{min-height:38px;}
+  .nameBox input,.onlinePanel input{font-size:16px;}
+  #teamChatInput,#playerNameInput,.onlinePanel input{font-size:16px;}
+  .ov{padding:calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));-webkit-overflow-scrolling:touch;}
+  .onlinePanel{max-height:calc(var(--app-height,100dvh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;padding:14px 12px;}
+  .onlinePanel button,.ov button{min-height:40px;}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  #joy{width:108px;height:108px;left:calc(10px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));}
+  #jk{left:33px;top:33px;width:42px;height:42px;}
+  #bars{bottom:calc(124px + env(safe-area-inset-bottom));gap:6px;}
+  #hint,#rh{bottom:calc(126px + env(safe-area-inset-bottom));font-size:13px;}
+  #tp{width:62px;height:62px;right:calc(10px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));}
+  #te{right:calc(80px + env(safe-area-inset-right));bottom:calc(13px + env(safe-area-inset-bottom));width:48px;height:48px;}
+  #tf{right:calc(12px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));width:48px;height:48px;}
+  #tr{right:calc(80px + env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));width:48px;height:48px;}
+  #mobileChatBtn{right:calc(143px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:44px;height:44px;}
+  body.tch #teamChat{top:calc(6px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));width:min(310px,36vw);max-height:33vh;}
+  body.tch #teamChatLog{max-height:calc(33vh - 72px);}
+  body.tch #activityPanel{top:calc(6px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));width:min(215px,29vw);max-height:30vh;}
+  #netHud{top:calc(4px + env(safe-area-inset-top));max-width:38vw;}
+  #graphicsGameBtn{top:calc(35px + env(safe-area-inset-top));}
+  #graphicsQuickPanel{top:calc(68px + env(safe-area-inset-top));}
+  #pm{top:calc(5px + env(safe-area-inset-top));}
+}
+@media(pointer:coarse) and (orientation:portrait){
+  #joy{width:120px;height:120px;bottom:calc(14px + env(safe-area-inset-bottom));}
+  #jk{left:39px;top:39px;}
+  #tp{right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));}
+  #te{right:calc(88px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));}
+  #tf{right:calc(16px + env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));}
+  #tr{right:calc(88px + env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));}
+  #mobileChatBtn{right:calc(18px + env(safe-area-inset-right));bottom:calc(166px + env(safe-area-inset-bottom));}
+  body.tch #teamChat.mobile-open{left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));top:calc(42px + env(safe-area-inset-top));width:auto;max-height:32vh;}
+  body.tch #activityPanel{width:min(210px,50vw);max-height:22vh;}
+  #bars{bottom:calc(150px + env(safe-area-inset-bottom));}
+}
+@supports (-webkit-touch-callout:none){
+  html,body{height:-webkit-fill-available;}
+  #teamChatInput,#playerNameInput,.onlinePanel input{font-size:16px!important;}
+}
+
 </style></head><body>
 <div id="w">
 <div class="hud" id="rm"></div>
@@ -129,12 +222,15 @@ body.run #opt{display:none}
 <div class="hud" id="rvf"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><b>● REC</b><span>ZOOM x12</span><u></u></div><div class="hud" id="rh"></div>
 <button id="ob">📓 Sổ tay (N)</button>
 <button id="relockBtn" type="button" title="Khóa chuột để nhìn quanh và chơi tiếp">🔒 KHÓA CHUỘT</button>
-<div id="tc"><div id="joy"><i id="jk"></i></div><div class="tbtn" id="tp">📷</div><div class="tbtn" id="te">E</div><div class="tbtn" id="tf">🔦</div><div class="tbtn" id="tr">🏃</div></div>
+<button id="graphicsGameBtn" type="button">⚙ Đồ họa</button>
+<div id="graphicsQuickPanel"><div class="graphicsHead"><b>ĐỒ HỌA</b><small id="graphicsQuickHint">Đang dùng mức Vừa</small></div><div class="graphicsChoices"><button type="button" data-graphics="low">THẤP<small>30 FPS · nhẹ máy</small></button><button type="button" data-graphics="medium">VỪA<small>45 FPS · cân bằng</small></button><button type="button" data-graphics="high">CAO<small>60 FPS · đẹp hơn</small></button></div></div>
+<div id="tc"><div id="joy"><i id="jk"></i></div><div class="tbtn" id="tp">📷</div><div class="tbtn" id="te">E</div><div class="tbtn" id="tf">🔦</div><div class="tbtn" id="tr">🏃</div><div class="tbtn" id="mobileChatBtn" aria-label="Mở chat đội">💬</div></div>
 <div class="ov on" id="st"><div>
 <h1>Lâu Đài Tám Bóng Người</h1>
 <p>Tám người bạn cùng bạn đến lâu đài Vọng Nguyệt. Sáng nay bạn tỉnh dậy một mình, chỉ còn cuốn sổ tay và chiếc đèn pin. Không ai nghe máy. Không ai trả lời.</p>
 <p>Soi đèn tìm từng mảnh xác, đặt nó vào giữa khung ngắm và <b>chụp ảnh</b> để ghi vào sổ tay. Đừng để bóng ma chạm vào bạn.</p>
 <div class="nameBox"><label for="playerNameInput">Tên người chơi</label><input id="playerNameInput" maxlength="18" autocomplete="nickname" placeholder="Nhập tên trước khi vào game"></div>
+<div class="graphicsBox"><div class="graphicsHead"><b>⚙ ĐỒ HỌA</b><small id="graphicsHint">Chọn mức phù hợp với máy của bạn</small></div><div class="graphicsChoices"><button type="button" data-graphics="low">THẤP<small>30 FPS · ưu tiên mượt</small></button><button type="button" data-graphics="medium">VỪA<small>45 FPS · cân bằng</small></button><button type="button" data-graphics="high">CAO<small>60 FPS · hình ảnh đẹp</small></button></div></div>
 <div id="opt">
 <div class="og"><span>Chế độ chơi</span>
 <button data-m="0">👻 Thường<small>có bóng ma, như bản gốc</small></button>
@@ -148,7 +244,7 @@ body.run #opt{display:none}
 <div class="how"><p><b>WASD</b>: di chuyển · <b>Shift</b>: chạy (tốn thể lực) · <b>Chuột</b>: nhìn quanh (hoặc <b>←/→</b>) · <b>Click</b> / <b>Space</b>: chụp ảnh<br><b>F</b>: bật/tắt đèn · <b>N</b> / <b>Tab</b>: sổ tay · <b>Esc</b>: tạm dừng · <b>E</b>: mở ngăn kéo, lên/xuống cầu thang<br>Đèn chiếu và đèn flash làm bóng ma lùi lại</p>
 <p>🌐 Online: mỗi phòng tối đa 3 người, cần ít nhất 2 người. Chủ phòng có thể bắt đầu với 2; người thứ 3 có thể tham gia trước khi bắt đầu. Thang máy chờ tất cả người trong đội. Trong trận: Enter để mở chat (chuột tự nhả), nhấn Esc để rời ô chat, sau đó bấm nút 🔒 KHÓA CHUỘT để khóa chuột lại. Nút Bật mic để gọi thoại.</p>
 <p>🖱️ Nếu chuột không bị khóa vào game: đưa con trỏ sang trái/phải/lên/xuống để xoay camera, click để chụp ảnh.</p>
-<p>📱 Điện thoại: xoay ngang màn hình. Cần trái để đi, kéo ngón tay bên phải để nhìn, 📷 chụp ảnh, <b>E</b> tương tác, 🔦 đèn pin, 🏃 chạy.</p></div>
+<p>📱 Android/iPhone: nên xoay ngang. Cần trái để đi, vuốt vùng trống bên phải để nhìn, 📷 chụp ảnh, <b>E</b> tương tác, 🔦 đèn pin, 🏃 chạy, 💬 mở chat đội.</p></div>
 </div></div>
 <div class="ov" id="dg" style="align-items:flex-end;background:rgba(0,0,0,.3)"></div>
 <div class="ov" id="bk"></div>
@@ -212,10 +308,18 @@ function albBook(){return ALB.length?'<h2 style="font-size:17px;margin:12px 0 4p
 function recBook(){return (HEARD.size||NINTH)?'<h2 style="font-size:17px;margin:12px 0 4px">Đĩa ghi âm ('+HEARD.size+'/8)</h2>'+[...HEARD].sort((a,b)=>a-b).map(i=>'<p class="in" style="margin:3px 0">💿 '+REC[i][0]+': '+REC[i][1][2]+'</p>').join('')+(NINTH?'<p class="in" style="margin:3px 0">💿 Đĩa không nhãn: '+REC9[3]+'</p>':''):''}
 
 // ---------- three.js ----------
-const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.25:2));$('w').prepend(R.domElement);const C=R.domElement;
+const GRAPHICS_PRESETS={low:{label:'Thấp',dpr:.85,fps:30,desc:'Ưu tiên mượt, giảm tải GPU'},medium:{label:'Vừa',dpr:1.2,fps:45,desc:'Cân bằng hình ảnh và hiệu năng'},high:{label:'Cao',dpr:1.75,fps:60,desc:'Hình ảnh rõ hơn, cần máy khỏe'}};
+let graphicsQuality='medium';let hasSavedGraphics=false;try{const savedGraphics=localStorage.getItem('ldm-graphics');if(GRAPHICS_PRESETS[savedGraphics]){graphicsQuality=savedGraphics;hasSavedGraphics=true}}catch(e){}if(!hasSavedGraphics&&((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||'ontouchstart' in window))graphicsQuality='low';
+let renderInterval=1000/GRAPHICS_PRESETS[graphicsQuality].fps,lastRenderedAt=0;
+const TOUCH_DEVICE=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window);const R=new THREE.WebGLRenderer({antialias:!TOUCH_DEVICE,powerPreference:'high-performance',alpha:false,stencil:false});$('w').prepend(R.domElement);const C=R.domElement;
 const sc=new THREE.Scene();sc.background=new THREE.Color(0);sc.fog=new THREE.FogExp2(0,.095);
 const cam=new THREE.PerspectiveCamera(72,1,.1,80);cam.rotation.order='YXZ';sc.add(cam);
-function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+function applyGraphicsQuality(level,save=true){if(!GRAPHICS_PRESETS[level])level='medium';graphicsQuality=level;const preset=GRAPHICS_PRESETS[level],coarse=matchMedia('(pointer:coarse)').matches;const dprCap=coarse?Math.min(preset.dpr,level==='low'?.75:level==='medium'?1:1.25):preset.dpr;R.setPixelRatio(Math.min(window.devicePixelRatio||1,dprCap));R.setSize(innerWidth,innerHeight);renderInterval=1000/preset.fps;lastRenderedAt=0;if(save){try{localStorage.setItem('ldm-graphics',level)}catch(e){}}document.querySelectorAll('[data-graphics]').forEach(b=>b.classList.toggle('on',b.dataset.graphics===level));const hint=$('graphicsHint');if(hint)hint.textContent=preset.label+' · '+preset.fps+' FPS · '+preset.desc;const quick=$('graphicsQuickHint');if(quick)quick.textContent='Đang dùng mức '+preset.label;}
+function rs(){const vw=Math.max(1,Math.round(window.visualViewport?window.visualViewport.width:innerWidth)),vh=Math.max(1,Math.round(window.visualViewport?window.visualViewport.height:innerHeight));R.setPixelRatio(Math.min(window.devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?(graphicsQuality==='low'?.75:graphicsQuality==='medium'?1:1.25):GRAPHICS_PRESETS[graphicsQuality].dpr));R.setSize(vw,vh);cam.aspect=vw/vh;cam.updateProjectionMatrix()}function syncMobileViewport(){const vh=window.visualViewport?window.visualViewport.height:innerHeight;document.documentElement.style.setProperty('--app-height',Math.max(1,Math.round(vh))+'px');rs()}addEventListener('resize',syncMobileViewport);addEventListener('orientationchange',()=>setTimeout(syncMobileViewport,250));if(window.visualViewport){visualViewport.addEventListener('resize',syncMobileViewport);visualViewport.addEventListener('scroll',syncMobileViewport)}syncMobileViewport();
+document.querySelectorAll('[data-graphics]').forEach(b=>b.addEventListener('click',()=>applyGraphicsQuality(b.dataset.graphics,true)));
+$('graphicsGameBtn').addEventListener('click',()=>{$('graphicsQuickPanel').classList.toggle('on')});
+document.addEventListener('pointerdown',e=>{if($('graphicsQuickPanel').classList.contains('on')&&!e.target.closest('#graphicsQuickPanel')&&!e.target.closest('#graphicsGameBtn'))$('graphicsQuickPanel').classList.remove('on')});
+applyGraphicsQuality(graphicsQuality,false);
 const amb=new THREE.AmbientLight(0x2a2040,.17);sc.add(amb);
 try{const es=new THREE.Scene();es.background=new THREE.Color(0x030409);[[1,.4,0,0x7a5830],[-1,.3,.5,0x6a4a28],[0,1,0,0x303850],[.3,.2,-1,0x202840],[0,-1,0,0x100c08],[-.6,.1,-.8,0x7a4820]].forEach(([x,y,z,c])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.35,8,8),new THREE.MeshBasicMaterial({color:c}));m.position.set(x*3,y*3,z*3);es.add(m)});const pm=new THREE.PMREMGenerator(R);sc.environment=pm.fromScene(es,.04).texture;pm.dispose()}catch(e){}
 const sp=new THREE.SpotLight(0xfff0cc,3,28,.42,.5,1.3);cam.add(sp);sp.position.set(.2,-.15,0);
@@ -1788,7 +1892,7 @@ async function toggleVoice(){
 voiceBtn.addEventListener('click',toggleVoice);
 $net('startOnlineBtn').addEventListener('click',()=>{if(net.slot!==0||net.count<2)return;onlineStatus('Đang bắt đầu với '+net.count+' người…');sendOnline({type:'startGame'})});
 
-function startOnlineGame(history){if(net.startGuard)return;net.startGuard=true;net.started=true;CH=net.chapter;PRAC=net.practice?1:0;started=1;document.body.classList.add('run');$net('onlineLobby').classList.remove('on');$net('st').classList.remove('on');$net('ob').style.display='block';$net('pm').style.display=PRAC?'block':'none';audio();state='play';beginRun();if(CH===1){P.x=43.5;P.z=25.5+(net.slot-1)*1.45;P.yaw=0}R.setPixelRatio(Math.min(devicePixelRatio||1,1.3));R.setSize(innerWidth,innerHeight);$net('netHud').style.display='block';$net('activityPanel').style.display='block';$net('teamChat').style.display='block';lock();setTimeout(()=>{applyOnlineHistory(history||[]);onlineRoster([...net.players.values(),{id:net.id,name:playerName(),active:true}]);syncVoicePeers();chatAdd('Hệ thống','Đã vào phòng '+net.room+'. Nhấn Enter để chat, bật mic để nói chuyện.')},550);}
+function startOnlineGame(history){if(net.startGuard)return;net.startGuard=true;net.started=true;CH=net.chapter;PRAC=net.practice?1:0;started=1;document.body.classList.add('run');$net('onlineLobby').classList.remove('on');$net('st').classList.remove('on');$net('ob').style.display='block';$net('pm').style.display=PRAC?'block':'none';audio();state='play';beginRun();if(CH===1){P.x=43.5;P.z=25.5+(net.slot-1)*1.45;P.yaw=0}applyGraphicsQuality(graphicsQuality,false);R.setSize(innerWidth,innerHeight);$net('netHud').style.display='block';$net('activityPanel').style.display='block';$net('teamChat').style.display='block';lock();setTimeout(()=>{applyOnlineHistory(history||[]);onlineRoster([...net.players.values(),{id:net.id,name:playerName(),active:true}]);syncVoicePeers();chatAdd('Hệ thống','Đã vào phòng '+net.room+'. Nhấn Enter để chat, bật mic để nói chuyện.')},550);}
 function setOnlineButtonsDisabled(disabled){$net('createOnlineBtn').disabled=disabled;$net('connectOnlineBtn').disabled=disabled}
 function connectOnline(mode='join'){
  const name=playerName();if(!name)return;
@@ -1841,7 +1945,7 @@ setInterval(()=>{
 },100);
 
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(state=='play')update(dt);else if(state=='cine')cine(dt);else if(state=='train')trainC(dt);else if(state=='stairs')stairsC(dt);else if(state=='st2')st2C(dt);else if(state=='choke')chokeC(dt);else if(state=='dev')devC(dt);pracFix();anim(dt);if(state!='play')fearOff();if(net.enabled)updateRemoteAvatarMotion(dt);R.render(sc,cam);requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(state=='play')update(dt);else if(state=='cine')cine(dt);else if(state=='train')trainC(dt);else if(state=='stairs')stairsC(dt);else if(state=='st2')st2C(dt);else if(state=='choke')chokeC(dt);else if(state=='dev')devC(dt);pracFix();anim(dt);if(state!='play')fearOff();if(net.enabled)updateRemoteAvatarMotion(dt);if(!lastRenderedAt||now-lastRenderedAt>=renderInterval){R.render(sc,cam);lastRenderedAt=now}requestAnimationFrame(loop)}
 addEventListener('keydown',e=>{if(e.target&&(/INPUT|TEXTAREA/.test(e.target.tagName))){return}const k=e.key.toLowerCase();keys[k]=true;
  if($('lb').classList.contains('on')&&(k==' '||k=='enter'||k=='escape')){e.preventDefault();$('lb').onclick();return}
  if(k==='enter'&&state==='play'&&net.enabled&&net.started){e.preventDefault();if(document.pointerLockElement===C&&document.exitPointerLock)document.exitPointerLock();const input=$('teamChatInput');if(input){input.focus();input.scrollIntoView({block:'nearest'})}return}
@@ -1857,12 +1961,15 @@ C.addEventListener('contextmenu',e=>e.preventDefault());
 P={x:14.5*S,z:8.5*S,yaw:0,pitch:0};G={x:27.5*S,z:16.5*S,s:0};bat=100;san=100;lightOn=true;BT=[];renderBook();
 if((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||'ontouchstart' in window){document.body.classList.add('tch');noLock=1;
  const jz=$('joy'),kn=$('jk');let jid=null,lid=null,lp=null;
- const jset=t=>{const r=jz.getBoundingClientRect();let dx=(t.clientX-r.left-r.width/2)/(r.width/2),dy=(t.clientY-r.top-r.height/2)/(r.height/2);const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}joy={x:dx,y:dy};kn.style.transform='translate('+dx*40+'px,'+dy*40+'px)'};
- addEventListener('touchstart',e=>{for(const t of e.changedTouches){const el=e.target;if(el.closest&&el.closest('#joy')&&jid===null){jid=t.identifier;jset(t)}else if(el.closest&&!el.closest('.tbtn')&&!el.closest('.ov')&&!el.closest('button')&&lid===null){lid=t.identifier;lp=[t.clientX,t.clientY]}}},{passive:false});
- addEventListener('touchmove',e=>{for(const t of e.changedTouches){if(t.identifier===jid)jset(t);else if(t.identifier===lid&&(state=='play'||rideOn)){if(rideOn){const q=rFov/72;rOy-=(t.clientX-lp[0])*.006*q;rOp-=(t.clientY-lp[1])*.006*q}else{P.yaw-=(t.clientX-lp[0])*.006;P.pitch=Math.max(-1.2,Math.min(1.2,P.pitch-(t.clientY-lp[1])*.006))}lp=[t.clientX,t.clientY]}}if(state=='play'||rideOn)e.preventDefault()},{passive:false});
+ const jset=t=>{const r=jz.getBoundingClientRect();let dx=(t.clientX-r.left-r.width/2)/(r.width/2),dy=(t.clientY-r.top-r.height/2)/(r.height/2);const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}joy={x:dx,y:dy};kn.style.transform='translate('+dx*34+'px,'+dy*34+'px)'};
+ const isTouchUI=el=>!!(el&&el.closest&&el.closest('#joy,.tbtn,.ov,button,input,textarea,select,#teamChat,#activityPanel,#graphicsQuickPanel,#graphicsGameBtn,#ob,#relockBtn,#mobileChatBtn'));
+ addEventListener('touchstart',e=>{for(const t of e.changedTouches){const el=e.target;if(el.closest&&el.closest('#joy')&&jid===null){jid=t.identifier;jset(t)}else if((el===C||el===$('w'))&&!isTouchUI(el)&&lid===null&&(state==='play'||rideOn)){lid=t.identifier;lp=[t.clientX,t.clientY]}}},{passive:false});
+ addEventListener('touchmove',e=>{let handled=false;for(const t of e.changedTouches){if(t.identifier===jid){jset(t);handled=true}else if(t.identifier===lid&&(state==='play'||rideOn)){if(rideOn){const q=rFov/72;rOy-=(t.clientX-lp[0])*.006*q;rOp-=(t.clientY-lp[1])*.006*q}else{P.yaw-=(t.clientX-lp[0])*.006;P.pitch=Math.max(-1.2,Math.min(1.2,P.pitch-(t.clientY-lp[1])*.006))}lp=[t.clientX,t.clientY];handled=true}}if(handled)e.preventDefault()},{passive:false});
  const te=e=>{for(const t of e.changedTouches){if(t.identifier===jid){jid=null;joy={x:0,y:0};kn.style.transform=''}if(t.identifier===lid)lid=null}};addEventListener('touchend',te);addEventListener('touchcancel',te);
  const bt=(id,f)=>$(id).addEventListener('touchstart',e=>{e.preventDefault();f()},{passive:false});
- bt('tp',()=>photo());bt('te',()=>openDrawer());bt('tf',()=>{if(state=='play'&&bat>0)lightOn=!lightOn});
- $('tr').addEventListener('touchstart',e=>{e.preventDefault();keys.shift=true},{passive:false});$('tr').addEventListener('touchend',()=>{keys.shift=false});}
+ bt('tp',()=>photo());bt('te',()=>openDrawer());bt('tf',()=>{if(state==='play'&&bat>0)lightOn=!lightOn});
+ $('tr').addEventListener('touchstart',e=>{e.preventDefault();keys.shift=true},{passive:false});$('tr').addEventListener('touchend',()=>{keys.shift=false});$('tr').addEventListener('touchcancel',()=>{keys.shift=false});
+ const mobileChatBtn=$('mobileChatBtn');if(mobileChatBtn)mobileChatBtn.addEventListener('click',()=>{$('teamChat').classList.toggle('mobile-open')});
+}
 requestAnimationFrame(loop);
 </script></body></html>
