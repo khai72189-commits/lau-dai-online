@@ -207,8 +207,30 @@ button,.tbtn,#joy{ -webkit-tap-highlight-color:transparent; }
   #teamChatInput,#playerNameInput,.onlinePanel input{font-size:16px!important;}
 }
 
+
+/* ---- Mobile landscape orientation helper (Android + iPhone) ---- */
+#landscapeGate{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at center,#171018 0%,#050407 75%);color:#e9decb;text-align:center;font-family:Arial,sans-serif;}
+#landscapeGate .landscapeCard{width:min(440px,92vw);padding:24px 20px;border:1px solid #8b4c46;background:rgba(15,10,13,.96);box-shadow:0 0 42px #000;border-radius:12px;}
+#landscapeGate .rotateIcon{font-size:54px;line-height:1.2;margin-bottom:10px;}
+#landscapeGate h2{font-family:'Noto Serif',serif;font-size:clamp(20px,5vw,28px);font-weight:400;color:#d78c7b;margin:4px 0 10px;}
+#landscapeGate p{font-size:14px;line-height:1.55;margin:8px 0;color:#d4c8b8;}
+#tryLandscapeBtn{margin:12px 0 6px;padding:11px 18px;border:1px solid #b77d68;border-radius:6px;background:#491b1b;color:#fff;font-weight:700;font-size:14px;}
+#tryLandscapeBtn:active{background:#73302b;}
+#landscapeHelp{font-size:12px!important;opacity:.88;}
+@media(pointer:coarse) and (orientation:portrait){#landscapeGate{display:flex;}}
+@media(pointer:coarse) and (orientation:landscape){#landscapeGate{display:none!important;}}
+
 </style></head><body>
 <div id="w">
+<div id="landscapeGate" role="dialog" aria-modal="true" aria-labelledby="landscapeTitle">
+  <div class="landscapeCard">
+    <div class="rotateIcon" aria-hidden="true">📱 ↻</div>
+    <h2 id="landscapeTitle">Hãy xoay ngang điện thoại</h2>
+    <p>Lâu Đài Tám Bóng Người cần màn hình ngang để hiển thị đầy đủ joystick, nút chụp ảnh và các nút điều khiển.</p>
+    <button id="tryLandscapeBtn" type="button">Thử chuyển sang ngang</button>
+    <p id="landscapeHelp">iPhone: mở Trung tâm điều khiển, tắt Khóa hướng dọc (biểu tượng ổ khóa có mũi tên), rồi xoay điện thoại ngang.</p>
+  </div>
+</div>
 <div class="hud" id="rm"></div>
 <div class="hud" id="vf"></div>
 <div class="hud" id="bars"><div class="bar">Pin đèn (F)<b><i id="b1" style="background:#e8d36a"></i></b></div><div class="bar">Lý trí<b><i id="b2" style="background:#6aa6a0"></i></b></div><div class="bar">Thể lực (Shift)<b><i id="b3" style="background:#8bd17c"></i></b></div></div>
@@ -1971,5 +1993,22 @@ if((window.matchMedia&&matchMedia('(pointer:coarse)').matches)||'ontouchstart' i
  $('tr').addEventListener('touchstart',e=>{e.preventDefault();keys.shift=true},{passive:false});$('tr').addEventListener('touchend',()=>{keys.shift=false});$('tr').addEventListener('touchcancel',()=>{keys.shift=false});
  const mobileChatBtn=$('mobileChatBtn');if(mobileChatBtn)mobileChatBtn.addEventListener('click',()=>{$('teamChat').classList.toggle('mobile-open')});
 }
+
+// Yêu cầu chế độ ngang khi trình duyệt hỗ trợ. iOS Safari thường cần người dùng tắt Khóa hướng dọc thủ công.
+async function requestLandscapeMode(){
+ const help=$('landscapeHelp');const btn=$('tryLandscapeBtn');if(btn){btn.disabled=true;btn.textContent='Đang thử…'}
+ let locked=false,full=false;
+ try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen({navigationUI:'hide'});full=true}}catch(e){}
+ try{if(screen.orientation&&typeof screen.orientation.lock==='function'){await screen.orientation.lock('landscape');locked=true}}catch(e){}
+ const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(locked){help.textContent='Đã yêu cầu xoay ngang. Nếu màn hình vẫn dọc, hãy tắt Khóa hướng dọc trong cài đặt nhanh của điện thoại.'}
+ else if(isIOS){help.textContent='Safari trên iPhone không cho trang web tự ép xoay trong mọi trường hợp. Mở Trung tâm điều khiển → tắt Khóa hướng dọc (ổ khóa có mũi tên) → xoay iPhone nằm ngang.'}
+ else{help.textContent='Hãy bật Tự động xoay màn hình trong cài đặt nhanh Android, sau đó xoay điện thoại nằm ngang. Nếu máy đang bật khóa xoay, trang web không thể tự xoay.'}
+ if(btn){btn.disabled=false;btn.textContent=locked?'Đã gửi yêu cầu xoay ngang':'Thử lại'}
+}
+const tryLandscapeBtn=$('tryLandscapeBtn');if(tryLandscapeBtn)tryLandscapeBtn.addEventListener('click',requestLandscapeMode);
+function updateOrientationHelp(){const help=$('landscapeHelp');if(!help)return;if(!matchMedia('(pointer:coarse)').matches)return;if(matchMedia('(orientation:landscape)').matches){help.textContent='Màn hình ngang đã sẵn sàng. Chúc bạn chơi vui!'}else{const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);help.textContent=isIOS?'iPhone: mở Trung tâm điều khiển, tắt Khóa hướng dọc (ổ khóa có mũi tên), rồi xoay máy ngang.':'Android: bật Tự động xoay trong Cài đặt nhanh, rồi xoay máy ngang.'}}
+addEventListener('orientationchange',()=>setTimeout(updateOrientationHelp,250));addEventListener('resize',updateOrientationHelp);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',updateOrientationHelp);updateOrientationHelp();
+
 requestAnimationFrame(loop);
 </script></body></html>
